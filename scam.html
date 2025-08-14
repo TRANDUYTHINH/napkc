@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nạp Gói Kim Cương – Game FF Online (Demo)</title>
+<style>
+  :root{
+    --bg:#f8f9fd;
+    --card:#ffffffee;
+    --primary:#ff7b5e; /* Cam hồng */
+    --primary-2:#ffb05e;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --ring:#ffe4d6;
+    --ok:#16a34a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(1000px 600px at 10% -10%, #ffeada 10%, transparent 60%),
+                radial-gradient(900px 500px at 110% 10%, #e5f0ff 10%, transparent 60%),
+                var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100dvh;padding:24px;
+    color:var(--text);
+  }
+  .wrap{
+    width:100%;max-width:460px;background:var(--card);
+    border-radius:18px;overflow:hidden;
+    border:1px solid #f1f1f4;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+  }
+  .head{
+    padding:20px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    color:#fff;text-align:center;
+  }
+  .head h1{
+    margin:0;font-size:20px;font-weight:700;
+  }
+  .head .sub{
+    font-size:12px;margin-top:4px;opacity:0.9;
+  }
+  .body{padding:20px}
+  label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+  .input{
+    width:100%;padding:12px 14px;border-radius:12px;
+    border:1.5px solid #ddd;background:#fff;font-size:15px;outline:none;
+    transition:.2s;
+  }
+  .input:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--ring)}
+  .grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px;
+  }
+  .pkg{
+    padding:14px;border-radius:12px;background:#fff;
+    border:1.5px solid #f0f0f0;text-align:center;cursor:pointer;
+    transition:all .15s ease-in-out;
+  }
+  .pkg strong{display:block;font-size:15px;margin-bottom:4px}
+  .pkg span{font-size:12px;color:var(--muted)}
+  .pkg:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  .pkg.active{
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px var(--ring);
+  }
+  .note{
+    background:#fff8f4;border:1px dashed #ffcbb5;color:#8a3d1a;
+    padding:10px;margin-top:14px;border-radius:10px;font-size:13px;text-align:center;
+  }
+  .picked{margin-top:12px;text-align:center;font-size:14px}
+  .pay{
+    margin-top:14px;width:100%;padding:14px;border:none;
+    border-radius:12px;font-size:15px;font-weight:700;
+    background:linear-gradient(90deg,var(--primary),var(--primary-2));
+    color:#fff;cursor:pointer;transition:.2s;
+    box-shadow:0 8px 18px rgba(255,123,94,.25);
+  }
+  .pay:disabled{opacity:0.7;cursor:not-allowed;box-shadow:none}
+  .foot{
+    text-align:center;font-size:12px;color:var(--muted);
+    padding:12px;background:#fafafd;border-top:1px solid #f1f1f4;
+  }
+  /* Modal */
+  .modal{
+    position:fixed;inset:0;background:rgba(0,0,0,.4);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal.open{display:flex}
+  .modal-card{
+    background:#fff;border-radius:14px;padding:18px;text-align:center;
+    width:100%;max-width:420px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+  }
+  .spinner{
+    width:28px;height:28px;border:3px solid #eee;border-top-color:var(--primary);
+    border-radius:50%;margin:12px auto;animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(1turn)}}
+  .ok{color:var(--ok);font-weight:700;margin-top:8px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h1>NẠP GÓI KIM CƯƠNG – GAME FF ONLINE</h1>
+      <div class="sub">AN TOÀN & NHANH CHÓNG</div>
+    </div>
+
+    <div class="body">
+      <label for="gameId">Nhập ID Game của bạn</label>
+      <input id="gameId" class="input" type="text" inputmode="numeric" placeholder="VD: 123456789" />
+
+      <div class="grid" id="pkgGrid">
+        <div class="pkg" data-amount="51"   data-pack="Gói 2xu"><strong>51 Kim Cương</strong><span>Gói 2xu</span></div>
+        <div class="pkg" data-amount="113"  data-pack="Gói 4xu"><strong>113 Kim Cương</strong><span>Gói 4xu</span></div>
+        <div class="pkg" data-amount="283"  data-pack="Gói 6xu"><strong>283 Kim Cương</strong><span>Gói 6xu</span></div>
+        <div class="pkg" data-amount="566"  data-pack="Gói 8xu"><strong>566 Kim Cương</strong><span>Gói 8xu</span></div>
+        <div class="pkg" data-amount="1132" data-pack="Gói 10xu"><strong>1132 Kim Cương</strong><span>Gói 10xu</span></div>
+        <div class="pkg" data-amount="2830" data-pack="Gói 12xu"><strong>2830 Kim Cương</strong><span>Gói 12xu</span></div>
+        <div class="pkg" data-amount="5750" data-pack="Gói 12xu"><strong>5750 Kim Cương</strong><span>Gói 12xu</span></div>
+        <div class="pkg" data-amount="11500" data-pack="Gói 14xu"><strong>11500 Kim Cương</strong><span>Gói 14xu</span></div>
+      </div>
+
+      <div class="note">Bấm chọn gói, nhập đúng ID để tránh thất thoát.</div>
+      <div id="picked" class="picked">Bạn chưa chọn gói nạp.</div>
+      <button id="payBtn" class="pay" disabled>Xử lý thanh toán</button>
+    </div>
+
+    <div class="foot">© 2025 –Nạp Kiêm Cương Uy Tín Free.</div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div id="modalText">Đang xử lý…</div>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+<script>
+  const grid = document.getElementById('pkgGrid');
+  const pickedEl = document.getElementById('picked');
+  const payBtn = document.getElementById('payBtn');
+  const gameId = document.getElementById('gameId');
+  const modal = document.getElementById('modal');
+  const modalText = document.getElementById('modalText');
+
+  let selected = null;
+
+  grid.addEventListener('click', e=>{
+    const card = e.target.closest('.pkg');
+    if(!card) return;
+    document.querySelectorAll('.pkg').forEach(p=>p.classList.remove('active'));
+    card.classList.add('active');
+    selected = {
+      amount: card.dataset.amount,
+      pack: card.dataset.pack
+    };
+    pickedEl.textContent = `Bạn đã chọn gói nạp: ${selected.amount} kim cương (${selected.pack}).`;
+    payBtn.disabled = false;
+  });
+
+  payBtn.addEventListener('click', ()=>{
+    const id = gameId.value.trim();
+    if(!id){
+      alert('Vui lòng nhập ID game của bạn.');
+      gameId.focus();
+      return;
+    }
+    modal.classList.add('open');
+    modalText.textContent = `Đang xử lý thanh toán cho ID ${id}…`;
+
+    setTimeout(()=>{
+      modalText.innerHTML = `✅ Thanh toán thành công!<br><span class="ok">${selected.amount} Kim Cương</span> sẽ được cộng vào tài khoản <b>${id}</b> (Sau 5-10 Phút).`;
+      setTimeout(()=>modal.classList.remove('open'), 2500);
+    }, 1800);
+  });
+
+  modal.addEventListener('click', e=>{
+    if(e.target === modal) modal.classList.remove('open');
+  });
+</script>
+</body>
+</html>
